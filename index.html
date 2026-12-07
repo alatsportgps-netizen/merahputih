@@ -1,91 +1,149 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${config.title}</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #ffffff;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .banner {
-            display: block;
-            width: 100%;
-            overflow: hidden;
-            border-radius: 12px;
-            transition: transform 0.2s ease;
-        }
-
-        .banner:hover {
-            transform: translateY(-2px);
-        }
-
-        .banner img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 10px;
-                gap: 10px;
-            }
-
-            .banner {
-                border-radius: 8px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SolBersih – Jasa Cuci Sepatu Antar-Jemput</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html">Sol<span>Bersih</span></a>
+  <nav class="nav" aria-label="Menu utama">
+    <a href="index.html" aria-current="page">Beranda</a>
+    <a href="tentang.html">Tentang kami</a>
+    <a href="kontak.html">Kontak</a>
+    <a class="btn alt" href="#pesan" style="padding:9px 18px">Pesan sekarang</a>
+  </nav>
+</header>
 
-    <main class="container">
+<div class="hero">
+  <!-- BANNER: ganti href dengan link Anda. Tanpa target="_blank", jadi terbuka di tab yang sama. -->
+  <a class="banner" id="banner" href="#pesan" aria-label="Promo: diskon 20% untuk pesanan pertama">
+    <!-- Untuk memakai gambar sendiri, ganti seluruh <svg> di bawah dengan: <img src="LINK-GAMBAR-ANDA" alt="Promo SolBersih"> -->
+    <svg viewBox="0 0 760 200" role="img" aria-hidden="true">
+      <rect width="760" height="200" fill="#1f4fff"/>
+      <circle cx="680" cy="40" r="120" fill="#ffd23f" opacity=".95"/>
+      <text x="40" y="84" fill="#ffffff" font-family="Bricolage Grotesque,DM Sans,sans-serif" font-weight="800" font-size="44">Diskon 20%</text>
+      <text x="40" y="126" fill="#ffffff" font-family="DM Sans,sans-serif" font-size="22">untuk pesanan pertama Anda</text>
+      <text x="40" y="162" fill="#ffd23f" font-family="DM Sans,sans-serif" font-weight="700" font-size="20">Klik untuk pesan sekarang</text>
+    </svg>
+  </a>
+  <h1>Sepatu kotor? Balik kinclong dalam 2 hari.</h1>
+  <p>Cuci sepatu sneakers, kets, dan sepatu kulit dengan tangan, aman untuk bahan dan warna. Kami jemput, cuci, lalu antar kembali ke rumah Anda.</p>
+  <div class="cta">
+    <a class="btn" href="#pesan">Pesan jemput gratis</a>
+    <a class="btn alt" href="#harga">Lihat harga</a>
+  </div>
+  <div class="ba" id="ba" role="group" aria-label="Perbandingan sebelum dan sesudah dicuci">
+    <svg viewBox="0 0 400 200" aria-hidden="true">
+      <rect width="400" height="200" fill="var(--bg)"/>
+      <g id="shoeD">
+        <path d="M24 158H376Q390 158 388 172Q384 188 368 188H44Q26 188 24 172Z" fill="#5c4630"/>
+        <path d="M44 158L52 100Q56 78 78 76L124 74Q152 52 172 42L192 70Q252 84 302 110Q350 128 370 146L374 158Z" fill="var(--dirt)"/>
+        <path d="M120 74L150 100M140 66L170 92M160 58L190 84" stroke="#4a3826" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="96" cy="124" r="10" fill="#5c4630" opacity=".6"/><circle cx="240" cy="112" r="14" fill="#5c4630" opacity=".55"/><circle cx="320" cy="138" r="8" fill="#4a3826" opacity=".7"/><circle cx="170" cy="136" r="7" fill="#4a3826" opacity=".6"/>
+      </g>
+    </svg>
+    <svg class="clean" viewBox="0 0 400 200" aria-hidden="true">
+      <rect width="400" height="200" fill="var(--surface)"/>
+      <g>
+        <path d="M24 158H376Q390 158 388 172Q384 188 368 188H44Q26 188 24 172Z" fill="#e9f0f7" stroke="#c4d3e2" stroke-width="2"/>
+        <path d="M44 158L52 100Q56 78 78 76L124 74Q152 52 172 42L192 70Q252 84 302 110Q350 128 370 146L374 158Z" fill="#ffffff" stroke="#c4d3e2" stroke-width="2"/>
+        <path d="M44 150H372" stroke="#1f4fff" stroke-width="6"/>
+        <path d="M120 74L150 100M140 66L170 92M160 58L190 84" stroke="#1f4fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="bar"></div>
+    <span class="tag l">Sesudah</span><span class="tag r">Sebelum</span>
+    <input type="range" min="0" max="100" value="50" id="rng" aria-label="Geser untuk membandingkan sebelum dan sesudah">
+  </div>
+  <p class="hint">Geser untuk melihat hasilnya. Ilustrasi; ganti dengan foto asli hasil cucian Anda.</p>
+</div>
+</div>
 
-        <a class="banner"
-           href="${config.link1}"
-           target="_blank"
-           rel="noopener noreferrer">
+<section id="harga">
+<div class="wrap">
+  <h2>Tiga paket, harga jelas</h2>
+  <p class="lead">Harga sudah termasuk antar-jemput untuk area sekitar kami. Tidak ada biaya tersembunyi.</p>
+  <div class="grid g3">
+    <div class="price">
+      <h3>Reguler</h3>
+      <div class="rp">Rp35.000 <small>/ pasang</small></div>
+      <ul><li>Cuci bagian luar dan sol</li><li>Cuci tali dan insole</li><li>Pengeringan alami</li></ul>
+    </div>
+    <div class="price pop">
+      <h3>Deep clean</h3>
+      <div class="rp">Rp55.000 <small>/ pasang</small></div>
+      <ul><li>Semua paket Reguler</li><li>Noda membandel dihilangkan</li><li>Penghilang bau dan anti-jamur</li></ul>
+    </div>
+    <div class="price">
+      <h3>Premium</h3>
+      <div class="rp">Rp85.000 <small>/ pasang</small></div>
+      <ul><li>Semua paket Deep clean</li><li>Pemutih sol (unyellowing)</li><li>Pelapis anti-air</li></ul>
+    </div>
+  </div>
+</div>
+</section>
 
-            <img src="${config.image1}"
-                 alt="Banner 1"
-                 fetchpriority="high">
+<section class="band">
+<div class="wrap">
+  <h2>Kenapa pilih SolBersih</h2>
+  <ul class="perks">
+    <li>Dicuci dengan tangan, bukan mesin</li>
+    <li>Sabun khusus tiap bahan: kanvas, kulit, suede, mesh</li>
+    <li>Foto sebelum dan sesudah dikirim ke WhatsApp</li>
+    <li>Garansi cuci ulang gratis dalam 3 hari</li>
+    <li>Selesai 2 sampai 3 hari kerja</li>
+    <li>Bayar setelah sepatu diterima (COD atau transfer)</li>
+  </ul>
+</div>
+</section>
 
-        </a>
+<section>
+<div class="wrap">
+  <h2>Cara pesannya mudah</h2>
+  <ol class="steps">
+    <li><b>Isi form pesanan</b><span>Pilih paket, kirim lewat WhatsApp.</span></li>
+    <li><b>Kami jemput</b><span>Kurir datang sesuai jam yang Anda pilih.</span></li>
+    <li><b>Sepatu dicuci</b><span>Dikerjakan tangan, Anda dapat foto progres.</span></li>
+    <li><b>Kami antar kembali</b><span>Sepatu bersih dan wangi sampai di pintu.</span></li>
+  </ol>
+</div>
+</section>
 
-        <a class="banner"
-           href="${config.link2}"
-           target="_blank"
-           rel="noopener noreferrer">
+<section id="faq" style="padding-top:0">
+<div class="wrap">
+  <h2>Pertanyaan yang sering muncul</h2>
+  <details><summary>Apakah sepatu suede atau kulit bisa dicuci?</summary><p>Bisa. Kami memakai cairan dan sikat khusus untuk suede, nubuck, dan kulit supaya teksturnya tidak rusak.</p></details>
+  <details><summary>Berapa lama pengerjaannya?</summary><p>Rata-rata 2 sampai 3 hari kerja. Paket Premium bisa 4 hari karena proses pemutihan sol.</p></details>
+  <details><summary>Bagaimana kalau noda tidak hilang total?</summary><p>Kami kabari dulu sebelum selesai. Noda yang sudah menyerap dalam bisa tersisa samar, dan Anda tidak perlu membayar tambahan.</p></details>
+  <details><summary>Area antar-jemput mana saja?</summary><p>Isi dengan area layanan Anda, misalnya "Jakarta Selatan dan sekitarnya".</p></details>
+</div>
+</section>
 
-            <img src="${config.image2}"
-                 alt="Banner 2">
+<section id="pesan" class="band">
+<div class="wrap">
+  <h2>Pesan sekarang, jemput gratis</h2>
+  <p class="lead">Isi data singkat ini. Pesan akan terbuka di WhatsApp, tinggal kirim.</p>
+  <form id="f">
+    <label>Nama<input type="text" id="n" autocomplete="name" required></label>
+    <label>Paket
+      <select id="p"><option>Reguler (Rp35.000)</option><option selected>Deep clean (Rp55.000)</option><option>Premium (Rp85.000)</option></select>
+    </label>
+    <label>Jumlah pasang<select id="j"><option>1</option><option>2</option><option>3</option><option>4 atau lebih</option></select></label>
+    <label>Alamat jemput<textarea id="a" rows="2" required></textarea></label>
+    <button class="btn" type="submit" style="background:var(--sun);color:#10243a">Kirim lewat WhatsApp</button>
+  </form>
+</div>
+</section>
 
-        </a>
 
-    </main>
-
+<footer>
+<div class="wrap">SolBersih · Buka setiap hari, 08.00 sampai 20.00 · WhatsApp 0812-3456-7890 (ganti dengan nomor Anda)</div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
-
